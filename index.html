@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD REDOY Portfolio - Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== GENERAL ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;color:#333;scroll-behavior:smooth;background:#f5f5f5;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+section{padding:100px 0;opacity:0;transform:translateY(50px);transition:1s;}
+
+/* ===== HEADER / HERO ===== */
+header{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;position:relative;overflow:hidden;background:#1e1e2f;}
+header::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(120deg,rgba(106,17,203,0.5),rgba(37,117,252,0.5));animation:floatBG 20s linear infinite;z-index:0;}
+header .hero-content{position:relative;z-index:1;}
+header h1{font-size:3rem;background:linear-gradient(90deg,#ffdd00,#6a11cb,#2575fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:textGradient 5s ease infinite;}
+header p{margin:20px 0;font-size:1.2rem;}
+header .btn{padding:12px 30px;border-radius:5px;background:#ffdd00;color:#333;font-weight:600;transition:0.3s;}
+header .btn:hover{background:#ffc700;transform:scale(1.05);cursor:pointer;}
+
+/* FLOATING BG ANIMATION */
+@keyframes floatBG{0%{transform:translateX(0);}50%{transform:translateX(50px) translateY(20px);}100%{transform:translateX(0);}}
+@keyframes textGradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* ===== ABOUT ===== */
+#about .about-content{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:30px;}
+#about .about-content img{width:250px;border-radius:10px;transition:transform 0.3s;}
+#about .about-content img:hover{transform:scale(1.05);}
+#about .about-text{max-width:600px;}
+
+/* ===== SKILLS ===== */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.skill h3{margin-bottom:5px;}
+.skill-bar{background:#ddd;height:10px;border-radius:5px;overflow:hidden;}
+.skill-bar span{display:block;height:100%;background:linear-gradient(to right,#6a11cb,#2575fc);width:0;transition:width 2s ease;}
+
+/* ===== PROJECTS ===== */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.project{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,0.1);transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;}
+.project img{width:100%;display:block;}
+.project h3{padding:10px 15px;}
+.project p{padding:0 15px 15px;}
+.project:hover{transform:translateY(-10px);box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+
+/* ===== EXPERIENCE / EDUCATION ===== */
+.timeline{display:flex;flex-direction:column;gap:20px;max-width:800px;margin:auto;}
+.timeline-item{background:#fff;padding:15px 20px;border-left:4px solid #6a11cb;position:relative;border-radius:5px;box-shadow:0 3px 10px rgba(0,0,0,0.1);}
+.timeline-item::before{content:'';position:absolute;left:-9px;top:10px;width:15px;height:15px;background:#6a11cb;border-radius:50%;}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.testimonial{background:#fff;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);transition:transform 0.3s;}
+.testimonial:hover{transform:translateY(-5px);}
+.testimonial img{width:60px;border-radius:50%;margin-bottom:10px;}
+
+/* ===== SERVICES ===== */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.service{background:#fff;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);transition:transform 0.3s;text-align:center;}
+.service:hover{transform:translateY(-5px);}
+.service img{width:80px;margin-bottom:10px;}
+
+/* ===== AWARDS ===== */
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;text-align:center;}
+.award{background:#fff;padding:15px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);transition:transform 0.3s;}
+.award:hover{transform:translateY(-5px);}
+
+/* ===== BLOG ===== */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.blog-post{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,0.1);transition:transform 0.3s;}
+.blog-post img{width:100%;display:block;}
+.blog-post h3{padding:10px 15px;}
+.blog-post p{padding:0 15px 15px;}
+.blog-post:hover{transform:translateY(-5px);}
+
+/* ===== FUN FACTS / COUNTERS ===== */
+.counters{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;text-align:center;}
+.counter{background:#fff;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);width:150px;}
+.counter h3{font-size:2rem;color:#6a11cb;}
+
+/* ===== CONTACT ===== */
+#contact form{max-width:600px;margin:auto;display:flex;flex-direction:column;gap:15px;}
+#contact input,#contact textarea{padding:10px;border:1px solid #ddd;border-radius:5px;width:100%;transition:border-color 0.3s;}
+#contact input:focus,#contact textarea:focus{border-color:#6a11cb;outline:none;}
+#contact button{padding:10px;background:#6a11cb;color:#fff;border:none;border-radius:5px;cursor:pointer;transition:0.3s;}
+#contact button:hover{background:#2575fc;}
+.social-links{margin-top:20px;display:flex;justify-content:center;gap:20px;}
+.social-links a{color:#6a11cb;font-weight:600;transition:0.3s;}
+.social-links a:hover{color:#2575fc;}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;padding:20px 0;background:#333;color:#fff;}
+
+/* ===== LIGHTBOX ===== */
+.lightbox-modal{display:none;position:fixed;z-index:1000;padding-top:60px;left:0;top:0;width:100%;height:100%;overflow:auto;background-color:rgba(0,0,0,0.9);}
+.lightbox-modal img{margin:auto;display:block;max-width:90%;max-height:80%;}
+.lightbox-modal .close{position:absolute;top:20px;right:35px;color:#fff;font-size:40px;font-weight:bold;cursor:pointer;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){.about-content{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="home">
+  <div class="hero-content">
+    <h1>MD <span>REDOY</span></h1>
+    <p>Web Developer | Designer | Innovator</p>
+    <a href="#contact" class="btn">Hire Me</a>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2>About Me</h2>
+    <div class="about-content">
+      <img src="https://i.postimg.cc/8cVf5PyJ/IMG-20250517-231752.jpg" alt="MD REDOY">
+      <div class="about-text">
+        <p>Hello! I am MD REDOY, passionate Web Developer specializing in modern, responsive, and interactive websites. I create websites that look amazing and provide smooth user experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <h2>My Skills</h2>
+    <div class="skills-grid">
+      <div class="skill"><h3>HTML5</h3><div class="skill-bar"><span data-width="95%"></span></div></div>
+      <div class="skill"><h3>CSS3</h3><div class="skill-bar"><span data-width="90%"></span></div></div>
+      <div class="skill"><h3>JavaScript</h3><div class="skill-bar"><span data-width="85%"></span></div></div>
+      <div class="skill"><h3>React.js</h3><div class="skill-bar"><span data-width="75%"></span></div></div>
+      <div class="skill"><h3>Node.js</h3><div class="skill-bar"><span data-width="70%"></span></div></div>
+      <div class="skill"><h3>Git & GitHub</h3><div class="skill-bar"><span data-width="85%"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2>My Projects</h2>
+    <div class="projects-grid">
+      <div class="project"><img src="https://i.postimg.cc/2y6y3bQ5/software-developer-6521720-1280.jpg"><h3>Business Website</h3><p>Responsive design for business.</p></div>
+      <div class="project"><img src="https://i.postimg.cc/y6QWtjK3/radio-2291515-1280.jpg"><h3>Portfolio Design</h3><p>Creative portfolio website.</p></div>
+      <div class="project"><img src="https://i.postimg.cc/WzH3ZN8w/abstract-1868624-1280.jpg"><h3>React App</h3><p>Interactive React application.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Frontend Developer -  Company</h3>
+        <p>2024 - Present</p>
+        <p>Developed responsive web apps and dashboards.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Web Designer - Studio</h3>
+        <p>2020 - 2022</p>
+        <p>Designed modern portfolio and business websites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Ornas – Currently enrolled (Year started – Present)</h3>
+        <p>2022 - 2025</p>
+        <p>Nator, Bangladesh</p>
+      </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <h2>Testimonials</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <img src="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png" alt="">
+        <p>"MD REDOY built our website perfectly!"</p>
+        <h4>- Client </h4>
+      </div>
+      <div class="testimonial">
+        <img src="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png" alt="">
+        <p>"Professional and creative work."</p>
+        <h4>- Client </h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <h2>Services</h2>
+    <div class="services-grid">
+      <div class="service">
+        <img src="https://cdn.pixabay.com/photo/2015/05/31/12/14/code-791063_1280.jpg" alt="">
+        <h3>Web Design</h3>
+        <p>Modern responsive websites.</p>
+      </div>
+      <div class="service">
+        <img src="https://cdn.pixabay.com/photo/2014/05/02/21/50/home-office-336373_1280.jpg" alt="">
+        <h3>React Apps</h3>
+        <p>Interactive React.js applications.</p>
+      </div>
+      <div class="service">
+        <img src="https://cdn.pixabay.com/photo/2014/05/02/21/50/home-office-336373_1280.jpg" alt="">
+        <h3>Freelancing</h3>
+        <p>Professional freelancing services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS / FUN FACTS -->
+<section id="funfacts">
+  <div class="container">
+    <h2>Fun Facts & Achievements</h2>
+    <div class="counters">
+      <div class="counter"><h3 data-target="50">0</h3><p>Projects</p></div>
+      <div class="counter"><h3 data-target="30">0</h3><p>Clients</p></div>
+      <div class="counter"><h3 data-target="1000">0</h3><p>Hours Worked</p></div>
+      <div class="counter"><h3 data-target="0">0</h3><p>Awards</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <div class="social-links">
+      <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/yourusername" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 MD REDOY. All rights reserved.</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-modal"><span class="close">&times;</span><img class="modal-content"></div>
+
+<!-- JS -->
+<script>
+// Scroll Fade-in
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity=1;
+      entry.target.style.transform='translateY(0)';
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.1});
+sections.forEach(sec=>observer.observe(sec));
+
+// Skill bars animation
+document.querySelectorAll('.skill-bar span').forEach(span=>{
+  const width = span.getAttribute('data-width');
+  setTimeout(()=>{span.style.width = width;},500);
+});
+
+// Counters
+const counters = document.querySelectorAll('.counter h3');
+counters.forEach(counter=>{
+  const updateCount = ()=>{
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const increment = target/100;
+    if(count<target){
+      counter.innerText = Math.ceil(count+increment);
+      setTimeout(updateCount,20);
+    }else{
+      counter.innerText = target;
+    }
+  };
+  updateCount();
+});
+
+// Lightbox
+const projects = document.querySelectorAll('.project');
+const lightboxModal = document.querySelector('.lightbox-modal');
+const modalImg = lightboxModal.querySelector('img');
+const closeBtn = lightboxModal.querySelector('.close');
+projects.forEach(project=>{
+  project.addEventListener('click',()=>{
+    modalImg.src = project.querySelector('img').src;
+    lightboxModal.style.display='block';
+  });
+});
+closeBtn.onclick=()=>{lightboxModal.style.display='none';};
+window.onclick=e=>{if(e.target==lightboxModal) lightboxModal.style.display='none';};
+</script>
+</body>
+</html>
